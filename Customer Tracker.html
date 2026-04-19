@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- saved from url=(0091)file:///C:/Users/MUHAMMED/Documents/Codex/2026-04-19-create-a-simple-web-app-for/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Customer Tracker_files/css2" rel="stylesheet">
+  <link rel="stylesheet" href="./Customer Tracker_files/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Customer tracking</p>
+        <h1>Keep every lead, follow-up, and deal in one place.</h1>
+        <p class="hero__text">
+          Track customers, contact details, deal stages, and next actions in one clean workspace.
+          Share a polished status view with your team and keep your follow-ups visible.
+        </p>
+      </div>
+      <div class="hero__panel">
+        <div class="stat-card">
+          <span>Total Customers</span>
+          <strong id="totalCustomers">1</strong>
+        </div>
+        <div class="stat-card">
+          <span>Open Pipeline</span>
+          <strong id="openPipeline">$0.00</strong>
+        </div>
+        <div class="stat-card">
+          <span>Won Deals</span>
+          <strong id="wonDeals">0</strong>
+        </div>
+        <div class="stat-card stat-card--alert">
+          <span>Follow-ups This Week</span>
+          <strong id="followUpsDue">1</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel panel--form">
+        <div class="panel__heading">
+          <h2>Add or update customer</h2>
+          <p>Capture contact details, stage, and next action in a few quick fields.</p>
+        </div>
+        <form id="customerForm" class="inventory-form">
+          <input type="hidden" id="customerId">
+          <label>
+            Company name
+            <input id="companyName" name="companyName" type="text" placeholder="Apex Retail" required="">
+          </label>
+          <label>
+            Contact person
+            <input id="contactName" name="contactName" type="text" placeholder="Selin Yildiz" required="">
+          </label>
+          <label>
+            Email
+            <input id="email" name="email" type="email" placeholder="selin@apexretail.com">
+          </label>
+          <label>
+            Phone
+            <input id="phone" name="phone" type="tel" placeholder="+90 555 555 55 55">
+          </label>
+          <div class="form-row">
+            <label>
+              Stage
+              <select id="stage" name="stage">
+                <option value="Lead">Lead</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Proposal">Proposal</option>
+                <option value="Negotiation">Negotiation</option>
+                <option value="Won">Won</option>
+                <option value="Lost">Lost</option>
+              </select>
+            </label>
+            <label>
+              Owner
+              <input id="owner" name="owner" type="text" placeholder="M. Demir">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Deal value
+              <input id="dealValue" name="dealValue" type="number" min="0" step="0.01" value="0">
+            </label>
+            <label>
+              Last contact
+              <input id="lastContact" name="lastContact" type="date">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Next follow-up
+              <input id="nextFollowUp" name="nextFollowUp" type="date">
+            </label>
+            <label>
+              Source
+              <input id="source" name="source" type="text" placeholder="Referral, LinkedIn, inbound">
+            </label>
+          </div>
+          <label>
+            Notes
+            <textarea id="notes" name="notes" rows="3" placeholder="Asked for revised proposal and onboarding timeline."></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button button--primary" type="submit" id="saveButton">Save customer</button>
+            <button class="button button--ghost" type="button" id="resetButton">Clear form</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel--table">
+        <div class="panel__heading panel__heading--split">
+          <div>
+            <h2>Customer overview</h2>
+            <p>Search, filter, edit, and keep a clean list ready to share with management.</p>
+          </div>
+          <div class="stacked-actions">
+            <button class="button button--accent" type="button" id="shareInfoButton">Link Share Info</button>
+            <button class="button button--primary" type="button" id="exportButton">Export to Excel</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="toolbar__search">
+            <span class="sr-only">Search customers</span>
+            <input id="searchInput" type="search" placeholder="Search company, contact, owner, source">
+          </label>
+          <label>
+            Stage
+            <select id="stageFilter">
+              <option value="all">All</option>
+              <option value="Lead">Lead</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Proposal">Proposal</option>
+              <option value="Negotiation">Negotiation</option>
+              <option value="Won">Won</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="share-note" id="shareNote">This runs locally now. To share one live link with your manager, publish this folder on Netlify, Vercel, GitHub Pages, or any static host.</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Contact</th>
+                <th>Stage</th>
+                <th>Owner</th>
+                <th>Deal Value</th>
+                <th>Last Contact</th>
+                <th>Next Follow-up</th>
+                <th>Source</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customerTableBody"><tr>
+      <td>
+        <strong>ITALIKA</strong>
+        <div>Numune gönderildi, Çarşamba günü varışı ve aynı hafta değerlendirilmesi bekleniyor.</div>
+      </td>
+      <td>
+        <strong>TATYANA</strong>
+        <div>info@italika.com</div>
+        <div>+79854001367</div>
+      </td>
+      <td><span class="status-pill status-pill--healthy">Proposal</span></td>
+      <td>Tatyana</td>
+      <td>$0.00</td>
+      <td>17 Apr 2026</td>
+      <td>22 Apr 2026</td>
+      <td>-</td>
+      <td class="actions-cell">
+    <div class="row-actions">
+      <button type="button" class="button button--small button--ghost action-edit">Edit</button>
+      <button type="button" class="button button--small button--danger action-delete">Delete</button>
+    </div>
+  </td>
+    </tr></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="emptyState" hidden="">No customers yet. Add your first customer to get started.</p>
+      </section>
+    </main>
+  </div>
+
+  <template id="rowActionsTemplate"></template>
+
+  <script src="./Customer Tracker_files/app.js"></script>
+
+
+</body></html>
